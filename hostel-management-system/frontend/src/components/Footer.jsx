@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="border-t border-white/10 bg-black px-6 py-8 text-center text-white/60">© 2026 Hostel Management System. Premium, secure and responsive.</footer>}

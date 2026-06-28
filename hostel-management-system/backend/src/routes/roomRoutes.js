@@ -1,0 +1,10 @@
+import express from 'express';
+import { body } from 'express-validator';
+import { authorize, protect } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { availability, bookRoom, seedRooms } from '../controllers/roomController.js';
+const router = express.Router();
+router.get('/availability', protect, availability);
+router.post('/book', protect, [body('customer').isMongoId(), body('room').isMongoId(), body('checkInDate').isISO8601(), body('checkOutDate').isISO8601()], validate, bookRoom);
+router.post('/seed', protect, authorize('admin'), seedRooms);
+export default router;

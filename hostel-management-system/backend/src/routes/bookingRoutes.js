@@ -1,0 +1,10 @@
+import express from 'express';
+import { body } from 'express-validator';
+import { checkIn, checkOut, getBookings } from '../controllers/bookingController.js';
+import { authorize, protect } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+const router = express.Router();
+router.get('/bookings', protect, authorize('admin'), getBookings);
+router.post('/checkin', protect, authorize('admin'), [body('bookingId').isMongoId()], validate, checkIn);
+router.post('/checkout', protect, authorize('admin'), [body('bookingId').isMongoId()], validate, checkOut);
+export default router;

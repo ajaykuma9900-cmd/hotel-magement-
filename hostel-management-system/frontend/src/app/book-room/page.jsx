@@ -1,0 +1,5 @@
+'use client';
+import { useState } from 'react';
+import FormCard from '../../components/FormCard';
+import { api } from '../../lib/api';
+export default function BookRoom(){const [form,setForm]=useState({customer:'',room:'',checkInDate:'',checkOutDate:''});const [msg,setMsg]=useState('');async function submit(e){e.preventDefault();try{await api.post('/rooms/book',form);setMsg('Room booked successfully')}catch(err){setMsg(err.response?.data?.message||'Booking failed')}}return <FormCard title="Book Room"><form onSubmit={submit} className="space-y-4"><input className="input" placeholder="Customer Mongo ID" onChange={e=>setForm({...form,customer:e.target.value})}/><input className="input" placeholder="Room Mongo ID" onChange={e=>setForm({...form,room:e.target.value})}/><input className="input" type="date" onChange={e=>setForm({...form,checkInDate:e.target.value})}/><input className="input" type="date" onChange={e=>setForm({...form,checkOutDate:e.target.value})}/><button className="btn w-full">Book Now</button>{msg&&<p>{msg}</p>}</form></FormCard>}

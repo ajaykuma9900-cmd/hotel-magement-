@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { background:#0B0B0C; color:white; }
+.input { @apply w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 outline-none focus:border-gold; }
+.btn { @apply rounded-xl bg-gold px-5 py-3 font-semibold text-black hover:opacity-90; }
+.card { @apply rounded-2xl border border-white/10 bg-white/10 p-6 shadow-xl backdrop-blur; }

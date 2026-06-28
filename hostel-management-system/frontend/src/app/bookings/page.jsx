@@ -1,0 +1,4 @@
+'use client';
+import { useEffect,useState } from 'react';
+import { api } from '../../lib/api';
+export default function Bookings(){const [bookings,setBookings]=useState([]);useEffect(()=>{api.get('/bookings').then(r=>setBookings(r.data)).catch(()=>{})},[]);return <main className="min-h-screen px-6 py-12"><div className="mx-auto max-w-7xl"><h1 className="mb-6 text-4xl font-bold text-gold">View Bookings</h1><div className="overflow-auto rounded-2xl border border-white/10"><table className="w-full text-left"><thead className="bg-white/10"><tr><th className="p-4">Customer</th><th>Room</th><th>Status</th><th>Dates</th></tr></thead><tbody>{bookings.map(b=><tr className="border-t border-white/10" key={b._id}><td className="p-4">{b.customer?.name}</td><td>{b.room?.roomNumber}</td><td>{b.status}</td><td>{new Date(b.checkInDate).toLocaleDateString()} - {new Date(b.checkOutDate).toLocaleDateString()}</td></tr>)}</tbody></table></div></div></main>}

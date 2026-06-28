@@ -1,0 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import FormCard from '../../components/FormCard';
+import { api } from '../../lib/api';
+export default function Register(){const [form,setForm]=useState({name:'',email:'',password:'',role:'customer'});const [msg,setMsg]=useState('');const router=useRouter();async function submit(e){e.preventDefault();try{const {data}=await api.post('/auth/register',form);localStorage.setItem('token',data.token);router.push('/dashboard')}catch(err){setMsg(err.response?.data?.message||'Registration failed')}}return <FormCard title="Register"><form onSubmit={submit} className="space-y-4"><input className="input" placeholder="Name" onChange={e=>setForm({...form,name:e.target.value})}/><input className="input" placeholder="Email" type="email" onChange={e=>setForm({...form,email:e.target.value})}/><input className="input" placeholder="Password" type="password" onChange={e=>setForm({...form,password:e.target.value})}/><select className="input" onChange={e=>setForm({...form,role:e.target.value})}><option value="customer">Customer</option><option value="admin">Admin</option></select><button className="btn w-full">Create Account</button>{msg&&<p className="text-red-300">{msg}</p>}</form></FormCard>}

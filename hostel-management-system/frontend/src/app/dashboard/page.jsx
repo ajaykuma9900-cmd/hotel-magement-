@@ -1,0 +1,5 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { api } from '../../lib/api';
+const labels={totalCustomers:'Total Customers',totalRooms:'Total Rooms',availableRooms:'Available Rooms',bookedRooms:'Booked Rooms',todayCheckIns:'Today Check-Ins',todayCheckOuts:'Today Check-Outs',totalRevenue:'Total Revenue',pendingServiceRequests:'Pending Requests'};
+export default function Dashboard(){const [stats,setStats]=useState({});useEffect(()=>{api.get('/dashboard/stats').then(r=>setStats(r.data)).catch(()=>{})},[]);return <main className="min-h-screen px-6 py-12"><div className="mx-auto max-w-7xl"><h1 className="mb-8 text-4xl font-bold text-gold">Admin Dashboard</h1><div className="grid gap-6 md:grid-cols-4">{Object.entries(labels).map(([k,l])=><div key={k} className="card"><p className="text-white/60">{l}</p><h2 className="mt-3 text-3xl font-bold">{k==='totalRevenue'?'₹':''}{stats[k]??0}</h2></div>)}</div><section className="card mt-8"><h2 className="text-2xl font-bold text-gold">Quick Actions</h2><p className="mt-2 text-white/70">Manage customers, bookings, bills, QR check-in and service requests from navigation pages.</p></section></div></main>}
